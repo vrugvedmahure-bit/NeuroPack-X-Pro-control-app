@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NeuroPack X Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #1e293b;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .container {
+            padding: 20px;
+        }
+        .card {
+            background: #1e293b;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #38bdf8;
+            color: black;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>NeuroPack X Pro</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Owner Profile</h3>
+        <p><b>Name:</b> Pranav Shete</p>
+        <p><b>Address:</b> Pune, India</p>
+        <p><b>Emergency Contact:</b> 9876543210</p>
+    </div>
+
+    <div class="card">
+        <h3>Bag Status</h3>
+        <p>Battery: <span id="battery">85%</span></p>
+        <p>Location: Pune</p>
+        <p>Lock Status: <span id="lock">Locked</span></p>
+
+        <button onclick="toggleLock()">Lock / Unlock</button>
+    </div>
+
+    <div class="card">
+        <h3>Smart Controls</h3>
+
+        <button onclick="alert('Lights Turned ON')">Turn On Lights</button>
+        <button onclick="alert('Alarm Activated!')">Anti-Theft Alarm</button>
+        <button onclick="alert('Hidden Compartment Opened')">Open Secret Compartment</button>
+    </div>
+
+    <div class="card">
+        <h3>Items in Bag</h3>
+
+        <input type="text" id="itemInput" placeholder="Add item...">
+        <button onclick="addItem()">Add Item</button>
+
+        <ul id="itemList"></ul>
+    </div>
+
+</div>
+
+<script>
+    function toggleLock() {
+        let lock = document.getElementById("lock");
+        if (lock.innerText === "Locked") {
+            lock.innerText = "Unlocked";
+        } else {
+            lock.innerText = "Locked";
+        }
+    }
+
+    function addItem() {
+        let input = document.getElementById("itemInput");
+        let list = document.getElementById("itemList");
+
+        if (input.value !== "") {
+            let li = document.createElement("li");
+            li.innerHTML = `<input type="checkbox"> ${input.value}`;
+            list.appendChild(li);
+            input.value = "";
+        }
+    }
+</script>
+
+</body>
+</html>
